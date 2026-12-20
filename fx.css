@@ -1,0 +1,60 @@
+/* ===== K4Toden 1.1.0 — FX layer (fx.css + fx.js). Gỡ 2 dòng nhúng trong index.html để tắt toàn bộ. ===== */
+:root{--fx-rgb:220,228,240}
+html.theme-gold{--fx-rgb:255,208,110}
+
+/* 1. Splash mở trang (chỉ lần đầu mỗi phiên, tự ẩn bằng CSS) */
+.fx-splash{position:fixed;inset:0;z-index:2000;background:#000;display:grid;place-items:center;pointer-events:none;
+  animation:fx-splash-out .55s cubic-bezier(.7,0,.2,1) .8s both}
+.fx-splash i{display:block;width:62px;height:62px;border-radius:16px;background:#fff;color:#000;font:800 34px/62px Inter,sans-serif;font-style:normal;text-align:center;
+  animation:fx-splash-mark .8s cubic-bezier(.2,.75,.25,1) both}
+.fx-splash::after{content:"";position:absolute;left:50%;top:calc(50% + 54px);width:110px;height:2px;margin-left:-55px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);transform:scaleX(0);animation:fx-splash-line .7s ease .1s forwards}
+@keyframes fx-splash-mark{from{opacity:0;transform:scale(.6) rotate(-8deg);filter:blur(6px)}60%{opacity:1;filter:none}to{opacity:1;transform:scale(1)}}
+@keyframes fx-splash-line{to{transform:scaleX(1)}}
+@keyframes fx-splash-out{to{opacity:0;visibility:hidden;clip-path:circle(0% at 50% 50%)}}
+html.no-splash .fx-splash{display:none}
+
+/* 2. Tiêu đề: chữ nghiêng ánh kim chạy ngang */
+.hero-copy h1 em{background:linear-gradient(100deg,#7d7d7d 15%,#fff 40%,#7d7d7d 65%);background-size:240% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  animation:in-em 1.2s .72s both,fx-shimmer 6s 2s linear infinite}
+html.theme-gold .hero-copy h1 em{background-image:linear-gradient(100deg,#b88a2e 15%,#fff1c4 40%,#b88a2e 65%)}
+@keyframes fx-shimmer{from{background-position:140% 0}to{background-position:-100% 0}}
+
+/* 3. Thanh trượt dưới tab đang chọn (desktop) */
+@media (min-width:901px){
+  #site-nav{position:relative}
+  .nav-ink{position:absolute;left:0;bottom:-9px;height:2px;border-radius:2px;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(var(--fx-rgb),.95),transparent);box-shadow:0 0 14px rgba(var(--fx-rgb),.55);
+    transition:transform .5s cubic-bezier(.2,.75,.25,1),width .5s cubic-bezier(.2,.75,.25,1),opacity .3s}
+}
+@media (max-width:900px){.nav-ink{display:none}}
+
+/* 4. Hạt bụi/đóm sáng nền */
+#fxParticles{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.85}
+
+/* 5. Parallax nền theo chuột + magnetic + tilt + ripple */
+.hero-photo{scale:1.06;translate:var(--fx-px,0) var(--fx-py,0);transition:translate .9s cubic-bezier(.2,.75,.25,1)}
+.fx-mag{transition-property:transform,box-shadow,border-color,background,color,translate!important;transition-duration:.25s,.3s,.3s,.3s,.25s,.28s!important}
+.fx-tilting{transition:transform .12s ease-out,border-color .3s ease,box-shadow .35s ease,background .3s ease!important;will-change:transform}
+.fx-ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(var(--fx-rgb),.55),rgba(var(--fx-rgb),0) 70%);
+  transform:scale(0);opacity:.9;animation:fx-ripple .65s ease-out forwards}
+@keyframes fx-ripple{to{transform:scale(1);opacity:0}}
+
+/* 6. Sóng đổi theme lan từ đĩa */
+.fx-wipe{position:fixed;inset:0;z-index:998;pointer-events:none}
+
+/* 7. Đĩa & equalizer chỉ động khi nhạc đang phát */
+html:not(.is-playing) .theme-switch.theme-switch{animation-play-state:paused,paused}
+html:not(.is-playing) .music-eq i{animation-play-state:paused}
+html.is-playing .theme-switch{filter:drop-shadow(0 0 10px rgba(var(--fx-rgb),.35))}
+
+/* 8. Chữ số đếm */
+[data-stat].fx-counting{font-variant-numeric:tabular-nums}
+
+@media (prefers-reduced-motion:reduce){
+  .fx-splash,#fxParticles,.nav-ink,.fx-wipe,.fx-ripple{display:none!important}
+  .hero-photo{scale:1;translate:none}
+  .hero-copy h1 em{animation:none;background:none;-webkit-text-fill-color:currentColor;color:#9a9a9a}
+}
+@media (hover:none){.hero-photo{scale:1;translate:none}}

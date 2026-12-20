@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K4Toden • Discord, TikTok, Dịch vụ & Shop</title>
+<meta name="description" content="K4Toden — nhà của @itsk4to: server Discord, TikTok, dịch vụ và mua bán.">
+<meta name="theme-color" content="#000000">
+<meta name="application-name" content="K4Toden">
+<meta name="app-version" content="1.2.0">
+<meta property="og:title" content="K4Toden">
+<meta property="og:description" content="Server Discord, TikTok, dịch vụ và mua bán.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='white'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='800' text-anchor='middle' font-family='sans-serif'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1.2.0">
+<link rel="stylesheet" href="fx.css?v=1.2.0">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('k4fx'))document.documentElement.classList.add('no-splash')}catch(e){}</script>
+</head>
+<body style="background:#000;color:#fff" data-tab="bio">
+<div class="fx-splash" aria-hidden="true"><i>K</i></div>
+<div class="grain"></div>
+
+<!-- Nền sóng. Để chạy ổn định: tải mp4 về, đặt cạnh index.html và đổi src thành "wave.mp4" -->
+<div class="hero-photo"><video id="wave" autoplay muted loop playsinline preload="metadata" aria-hidden="true"
+  src="bg-video.mp4"></video></div>
+
+<div class="page">
+  <div class="menu-backdrop"></div>
+
+  <header class="header">
+    <a class="logo appear appear--scale" href="#bio" aria-label="K4TO Den" style="--d:.08s">
+      <span class="logo-mark">K</span><span>K4TO<span class="logo-suffix"> Den</span></span>
+    </a>
+
+    <nav id="site-nav" role="tablist" aria-label="Mục chính">
+      <button role="tab" id="t-bio" aria-controls="p-bio" data-tab="bio" class="appear appear--scale" style="--d:.16s">Bio</button>
+      <button role="tab" id="t-community" aria-controls="p-community" data-tab="community" class="appear appear--soft" style="--d:.28s">Cộng đồng</button>
+      <button role="tab" id="t-services" aria-controls="p-services" data-tab="services" class="appear appear--scale" style="--d:.40s">Dịch vụ</button>
+      <button role="tab" id="t-shop" aria-controls="p-shop" data-tab="shop" class="appear appear--soft" style="--d:.52s">Shop</button>
+    </nav>
+
+    <div class="header-right">
+      <button class="btn btn-ghost" id="discordLogin" type="button" style="margin-right:8px;height:40px">Đăng nhập Discord</button>
+      <button class="burger appear appear--scale" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Mở menu" style="--d:.34s"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- BIO -->
+    <section class="panel hero-copy" id="p-bio" role="tabpanel" aria-labelledby="t-bio" data-panel="bio" hidden>
+      <div class="badge appear appear--pop" style="--d:.22s">
+        <svg class="badge-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z"/></svg>
+        <span id="onlineText">Server Discord đang mở</span>
+      </div>
+      <h1>
+        <span class="headline-line appear appear--mask" style="--d:.42s">Mọi thứ của <em>itsk4to</em></span>
+        <span class="headline-line appear appear--mask" style="--d:.62s">gom về một chỗ.</span>
+      </h1>
+      <p class="lede appear appear--soft" style="--d:.82s">Chủ server Discord, creator TikTok. Nhận dịch vụ, mua bán game và đồ số, tất cả ở đây.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid appear appear--btn" href="#" data-discord target="_blank" rel="noopener" style="--d:.96s">Tham gia Discord</a>
+        <button class="btn btn-ghost appear appear--side" data-go="services" style="--d:1.10s">Dịch vụ</button>
+        <button class="btn btn-ghost appear appear--side" data-go="shop" style="--d:1.20s">Xem Shop</button>
+      </div>
+    </section>
+
+    <!-- CỘNG ĐỒNG -->
+    <section class="panel" id="p-community" role="tabpanel" aria-labelledby="t-community" data-panel="community" hidden>
+      <div class="sheet">
+        <div class="head"><h2>Cộng đồng</h2><p>Hai nơi để theo dõi mình và gặp mọi người.</p></div>
+        <div class="grid">
+          <article class="item spot">
+            <h3>Server Discord</h3>
+            <p>Trò chuyện, chơi chung, nhận thông báo sớm và được hỗ trợ nhanh.</p>
+            <a href="#" class="btn btn-solid" data-discord target="_blank" rel="noopener">Join Server</a>
+          </article>
+          <article class="item spot">
+            <h3>TikTok</h3>
+            <p>Video, clip chơi game và cập nhật mới nhất từ mình.</p>
+            <a href="#" class="btn btn-ghost" data-tiktok target="_blank" rel="noopener">Theo dõi</a>
+          </article>
+        </div>
+        <div class="head sub-head"><h2>Sự kiện</h2></div>
+        <div class="events" id="eventList"></div>
+      </div>
+    </section>
+
+    <!-- DỊCH VỤ -->
+    <section class="panel" id="p-services" role="tabpanel" aria-labelledby="t-services" data-panel="services" hidden>
+      <div class="sheet">
+        <div class="head"><h2>Dịch vụ</h2><p>Role donate và custom cho server Discord. Bấm Donate hoặc Mua để mở ticket.</p></div>
+        <div class="grid" id="discordRolesGrid"></div>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="panel" id="p-shop" role="tabpanel" aria-labelledby="t-shop" data-panel="shop" hidden>
+      <div class="sheet">
+        <div class="head"><h2>Shop</h2><p>Chọn mục bên dưới, bấm Mua rồi mở ticket trong Discord để được xử lý.</p></div>
+        <div class="subtabs" id="subtabs" role="tablist" aria-label="Danh mục shop"></div>
+        <div class="grid" id="shopGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>K4TO Den</strong>
+        <p>Cộng đồng Discord • Sự kiện • Shop</p>
+      </div>
+      <div class="footer-links">
+        <a href="#bio">Bio</a>
+        <a href="#community">Cộng đồng</a>
+        <a href="#services">Dịch vụ</a>
+        <a href="#shop">Shop</a>
+      </div>
+      <div class="footer-social">
+        <a href="#" data-discord>Discord</a>
+        <a href="#" data-tiktok>TikTok</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 K4TO Den. All rights reserved.</span>
+      <span>Made with ♥</span>
+    </div>
+  </footer>
+</div>
+
+  <audio id="bgMusic" preload="metadata" loop playsinline>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+  <section class="music-player" id="musicPlayer" aria-label="Music player">
+    <header class="music-head" id="musicDragHandle">
+      <span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="music-heading"><strong>K4TO MUSIC</strong><small id="musicTrackLabel">Delta Force — BEYOND THE STARS</small></div>
+      <button class="music-close" id="musicClose" type="button" aria-label="Thu nhỏ music player">−</button>
+    </header>
+    <div class="music-body">
+      <label class="music-select-label" for="musicSelect">PLAYLIST</label>
+      <select id="musicSelect" class="music-select">
+        <option value="site">Delta Force — BEYOND THE STARS (Original)</option>
+        <option value="gold-theme">Delta Force — DAWN (Gold mode)</option>
+        <option value="local">Chọn nhạc từ thiết bị…</option>
+      </select>
+      <input id="musicFile" class="music-file" type="file" accept="audio/*">
+      <div class="music-controls">
+        <button id="musicPrev" type="button" aria-label="Bài trước">‹</button>
+        <button id="musicBtn" class="music-play" type="button" aria-label="Phát hoặc tạm dừng">▶</button>
+        <button id="musicNext" type="button" aria-label="Bài tiếp theo">›</button>
+      </div>
+      <div class="music-volume"><span>VOL</span><input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.55" aria-label="Âm lượng"></div>
+      <a class="music-official" href="https://www.youtube.com/watch?v=ENWQlnL3EWE" target="_blank" rel="noopener noreferrer">DAWN — xem nguồn chính thức ↗</a>
+    </div>
+  </section>
+  <button class="theme-switch" id="themeSwitch" type="button" aria-pressed="false" aria-label="Đổi giao diện; nhấn tâm đĩa để mở menu âm thanh" title="Nhấn đĩa để đổi giao diện · Nhấn tâm đĩa để mở nhạc"></button>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+
+
+<!-- ORDER MODAL -->
+<div id="orderModal" class="order-modal" hidden>
+  <div class="order-backdrop"></div>
+  <div class="order-sheet">
+    <button class="order-close" type="button" aria-label="Đóng">&times;</button>
+    <h3 id="orderTitle">Đặt hàng</h3>
+    <p id="orderDesc" class="order-desc"></p>
+    <form id="orderForm">
+      <label>Tên / Discord của bạn
+        <input type="text" name="name" placeholder="Tên Zalo / Discord để shop nhận ra bạn">
+      </label>
+      <label>Số lượng
+        <input type="number" name="qty" min="1" max="99" value="1" required>
+      </label>
+      <label>Ghi chú (tuỳ chọn)
+        <textarea name="note" rows="3" placeholder="Yêu cầu thêm, in-game name..."></textarea>
+      </label>
+      <div class="order-price" id="orderPrice"></div>
+      <button type="submit" class="btn btn-solid" style="width:100%">Nhắn Zalo để đặt hàng</button>
+      <button type="button" id="orderProfileBtn" class="btn" style="width:100%;margin-top:8px" hidden>Nhắn riêng cho K4TO trên Discord</button>
+      <textarea id="orderPreview" rows="5" readonly hidden></textarea>
+    </form>
+    <div id="orderStatus" class="order-status"></div>
+  </div>
+</div>
+
+<script src="catalog.js?v=1.2.1"></script>
+<script src="script.js?v=1.2.1"></script>
+<script src="fx.js?v=1.2.1" defer></script>
+</body>
+</html>

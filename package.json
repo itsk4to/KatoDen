@@ -1,0 +1,9 @@
+{
+  "name": "k4toden-site",
+  "private": true,
+  "version": "1.2.1",
+  "description": "K4Toden static site and Netlify Functions",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Shop Verification • K4TO Den</title>
+<style>
+:root{color-scheme:dark;--bg:#070707;--card:#111;--line:rgba(255,255,255,.13);--fg:#f4f4f4;--mut:#a3a3a3;--ok:#4ade80;--bad:#fb7185;--warn:#fbbf24;--gold:#d4b46a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#292929 0,transparent 55%),var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif;padding:26px 16px;display:grid;place-items:center}
+main{width:100%;max-width:760px}
+.panel{background:linear-gradient(145deg,rgba(24,24,24,.98),rgba(12,12,12,.98));border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,30px);box-shadow:0 24px 90px rgba(0,0,0,.4)}
+h1{margin:0;font-size:clamp(21px,4vw,27px);letter-spacing:-.035em}
+h2{font-size:17px;margin:0 0 12px}
+p{margin:5px 0 18px;color:var(--mut);font-size:13px}
+.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:700;margin-bottom:8px}
+label{display:block;font-size:13px;color:#d4d4d4;margin:12px 0 6px}
+input,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#080808;color:#fff;font:14px inherit;outline:none}
+input:focus,textarea:focus{border-color:rgba(212,180,106,.7);box-shadow:0 0 0 3px rgba(212,180,106,.1)}
+textarea{font:13px/1.5 ui-monospace,monospace;min-height:92px;resize:vertical}
+button{border:1px solid transparent;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;background:#f3f3f3;color:#090909}
+button.secondary{background:#222;color:#eee;border-color:var(--line)}
+button.danger{background:#321316;color:#fecdd3;border-color:#74313a}
+button:disabled{opacity:.55;cursor:wait}
+.wide{width:100%;margin-top:14px}
+.hidden{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+.identity{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.role{border:1px solid rgba(212,180,106,.35);color:var(--gold);border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.result{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
+.state{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:800;margin-bottom:13px}
+.good{background:rgba(74,222,128,.12);color:var(--ok)}.bad{background:rgba(251,113,133,.12);color:var(--bad)}.warn{background:rgba(251,191,36,.12);color:var(--warn)}
+dl{margin:0;display:grid;grid-template-columns:minmax(110px,.7fr) 1.3fr;gap:8px 15px;font-size:13px}
+dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+.note{margin-top:13px;padding:11px 12px;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.2);border-radius:10px;color:#f6d68b;font-size:12px}
+.error{color:#fda4af;font-size:13px;margin-top:10px;min-height:18px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.actions button{flex:1}
+.staff-box{border-top:1px solid var(--line);margin-top:25px;padding-top:22px}
+.staff-form{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.staff-form .full{grid-column:1/-1}
+.staff-list{margin-top:13px;display:grid;gap:8px}
+.staff-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:10px}
+.staff-row small{display:block;color:var(--mut)}
+.staff-row button{padding:7px 11px;font-size:12px}
+.muted{color:var(--mut);font-size:12px}
+@media(max-width:560px){.grid,.staff-form{grid-template-columns:1fr}.staff-form .full{grid-column:auto}.top{align-items:flex-start}.staff-row{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main>
+  <section class="panel" id="loginPanel">
+    <div class="eyebrow">K4TO DEN • INTERNAL ACCESS</div>
+    <h1>Shop Verification</h1>
+    <p>Đăng nhập tài khoản được chủ shop cấp quyền để kiểm tra và xác nhận mã thành viên.</p>
+    <form id="loginForm">
+      <label for="username">Tên đăng nhập</label>
+      <input id="username" name="username" autocomplete="username" maxlength="24" required>
+      <label for="password">Mật khẩu</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+      <button class="wide" id="loginBtn">Đăng nhập</button>
+    </form>
+    <div class="error" id="loginError" aria-live="polite"></div>
+  </section>
+
+  <section class="panel hidden" id="appPanel">
+    <div class="top">
+      <div>
+        <div class="eyebrow">K4TO DEN • ORDER CONTROL</div>
+        <h1>Kiểm tra đơn thành viên</h1>
+        <div class="identity muted" id="identity"></div>
+      </div>
+      <button class="secondary" id="logoutBtn">Đăng xuất</button>
+    </div>
+    <label for="code">Mã xác minh của khách</label>
+    <textarea id="code" placeholder="K4M.eyJ..." spellcheck="false"></textarea>
+    <div class="actions">
+      <button id="inspectBtn" type="button">Kiểm tra mã</button>
+      <button class="secondary hidden" id="consumeBtn" type="button">Xác nhận đơn &amp; dùng mã</button>
+    </div>
+    <div id="result" class="result hidden" aria-live="polite"></div>
+
+    <section class="staff-box hidden" id="staffManager">
+      <h2>Quản lý tài khoản nhân viên</h2>
+      <p>Chỉ chủ shop được thêm nhân viên, đổi mật khẩu hoặc khóa tài khoản. Nhân viên bị khóa sẽ mất quyền ở yêu cầu tiếp theo.</p>
+      <form id="staffForm" class="staff-form">
+        <div>
+          <label for="staffUsername">Tên đăng nhập</label>
+          <input id="staffUsername" maxlength="24" pattern="[a-zA-Z0-9][a-zA-Z0-9._-]{2,23}" placeholder="nhanvien01" required>
+        </div>
+        <div>
+          <label for="staffPassword">Mật khẩu (ít nhất 12 ký tự)</label>
+          <input id="staffPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+        </div>
+        <div class="full"><button class="wide" id="saveStaffBtn">Tạo / cập nhật nhân viên</button></div>
+      </form>
+      <div class="error" id="staffError" aria-live="polite"></div>
+      <div class="staff-list" id="staffList"></div>
+    </section>
+    <div class="error" id="appError" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const AUTH = '/.netlify/functions/shop-auth';
+const VERIFY = '/.netlify/functions/verify';
+let currentUser = null;
+let inspectedCode = '';
+
+function fmt(n){return new Intl.NumberFormat('vi-VN').format(n)+'đ';}
+function row(dl,k,v){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd);}
+async function api(url, body){
+  const res=await fetch(url,{method:body?'POST':'GET',credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined,cache:'no-store'});
+  let data={};try{data=await res.json();}catch(_){}
+  if(!res.ok){const e=new Error(data.error||'request');e.status=res.status;throw e;}
+  return data;
+}
+function setLoggedIn(user){
+  currentUser=user;
+  $('loginPanel').classList.toggle('hidden',!!user);
+  $('appPanel').classList.toggle('hidden',!user);
+  if(!user)return;
+  $('identity').replaceChildren(document.createTextNode(user.username+' · '));
+  const badge=document.createElement('span');badge.className='role';badge.textContent=user.role==='admin'?'CHỦ SHOP · ADMIN':'NHÂN VIÊN';$('identity').append(badge);
+  $('staffManager').classList.toggle('hidden',user.role!=='admin');
+  if(user.role==='admin')loadStaff();
+}
+async function loadSession(){
+  try{const d=await api(AUTH);setLoggedIn(d.user);}
+  catch(_){setLoggedIn(null);}
+}
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('loginError').textContent='';$('loginBtn').disabled=true;
+  try{const d=await api(AUTH,{action:'login',username:$('username').value,password:$('password').value});$('password').value='';setLoggedIn(d.user);}
+  catch(err){$('loginError').textContent=err.status===503?'Máy chủ lưu trữ chưa sẵn sàng. Kiểm tra cấu hình Netlify.':'Sai tên đăng nhập hoặc mật khẩu.';}
+  finally{$('loginBtn').disabled=false;}
+});
+$('logoutBtn').addEventListener('click',async()=>{
+  try{await api(AUTH,{action:'logout'});}catch(_){}
+  inspectedCode='';$('code').value='';$('result').classList.add('hidden');$('consumeBtn').classList.add('hidden');setLoggedIn(null);
+});
+function showResult(d){
+  const out=$('result');out.replaceChildren();out.classList.remove('hidden');
+  $('consumeBtn').classList.toggle('hidden',!(d.valid&&d.state==='unused'));
+  inspectedCode=$('code').value.trim().replace(/\s+/g,'');
+  const badge=document.createElement('div');badge.className='state';
+  if(d.state==='unused'){badge.classList.add('good');badge.textContent='✓ MÃ HỢP LỆ · CHƯA SỬ DỤNG';}
+  else if(d.state==='consumed'||d.state==='used'){badge.classList.add('bad');badge.textContent='✕ MÃ ĐÃ ĐƯỢC SỬ DỤNG';}
+  else if(d.state==='expired'){badge.classList.add('warn');badge.textContent='⚠ MÃ ĐÃ HẾT HẠN';}
+  else{badge.classList.add('bad');badge.textContent='✕ MÃ KHÔNG HỢP LỆ';}
+  out.append(badge);
+  if(d.details){
+    const x=d.details,dl=document.createElement('dl');
+    row(dl,'Discord',x.user.username+' (ID '+x.user.id+')');
+    row(dl,'Sản phẩm',x.item.name);row(dl,'Số lượng',String(x.qty));
+    row(dl,'Giá thành viên',fmt(x.unit)+' / đơn vị');row(dl,'Tổng',fmt(x.total));
+    row(dl,'Cấp lúc',new Date(x.issuedAt).toLocaleString('vi-VN'));
+    row(dl,'Kiểm tra bởi',currentUser.username+' ('+(currentUser.role==='admin'?'Chủ shop':'Nhân viên')+')');
+    if(d.usedAt)row(dl,'Đã dùng lúc',new Date(d.usedAt).toLocaleString('vi-VN'));
+    if(d.usedBy)row(dl,'Đã xác nhận bởi',d.usedBy);
+    out.append(dl);
+    if(!x.priceNowMatches){const note=document.createElement('div');note.className='note';note.textContent='Lưu ý: bảng giá hiện tại khác giá tại thời điểm cấp mã. Hãy áp dụng đúng giá được ký trong mã và kiểm tra lại đơn.';out.append(note);}
+    if(d.state==='unused'){const note=document.createElement('div');note.className='note';note.textContent='Mã mới chỉ được kiểm tra, chưa bị tiêu thụ. Chỉ bấm “Xác nhận đơn & dùng mã” sau khi đã đối chiếu người mua và nội dung đơn.';out.append(note);}
+  }
+}
+async function inspect(){
+  $('appError').textContent='';$('consumeBtn').classList.add('hidden');
+  const code=$('code').value.trim().replace(/\s+/g,'');
+  if(!code){$('appError').textContent='Hãy nhập mã K4M.';return;}
+  $('inspectBtn').disabled=true;
+  try{const d=await api(VERIFY,{action:'inspect',code});showResult(d);}
+  catch(e){$('appError').textContent=e.status===401?'Phiên đăng nhập hết hạn. Hãy đăng nhập lại.':'Không thể kiểm tra mã. Kiểm tra Netlify Functions và kho lưu trữ.';}
+  finally{$('inspectBtn').disabled=false;}
+}
+$('inspectBtn').addEventListener('click',inspect);
+$('consumeBtn').addEventListener('click',async()=>{
+  const code=$('code').value.trim().replace(/\s+/g,'');
+  if(!code||code!==inspectedCode){$('appError').textContent='Mã đã thay đổi. Hãy kiểm tra lại trước khi xác nhận.';return;}
+  if(!confirm('Xác nhận đơn này và đánh dấu mã đã sử dụng? Không thể dùng lại mã sau bước này.'))return;
+  $('consumeBtn').disabled=true;$('appError').textContent='';
+  try{const d=await api(VERIFY,{action:'consume',code});showResult(d);}
+  catch(e){$('appError').textContent=e.status===401?'Phiên đăng nhập hết hạn. Hãy đăng nhập lại.':'Không ghi được trạng thái sử dụng. Mã chưa được duyệt, vui lòng thử lại.';}
+  finally{$('consumeBtn').disabled=false;}
+});
+async function loadStaff(){
+  try{
+    const d=await api(AUTH+'?action=staff');const box=$('staffList');box.replaceChildren();
+    if(!d.staff.length){const empty=document.createElement('div');empty.className='muted';empty.textContent='Chưa có tài khoản nhân viên.';box.append(empty);}
+    d.staff.forEach(s=>{
+      const line=document.createElement('div');line.className='staff-row';
+      const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=s.username;
+      const small=document.createElement('small');small.textContent=s.enabled?'Đang hoạt động':'Đã khóa';info.append(strong,small);
+      line.append(info);
+      if(s.enabled){const b=document.createElement('button');b.type='button';b.className='danger';b.textContent='Khóa';b.addEventListener('click',()=>disableStaff(s.username));line.append(b);}
+      box.append(line);
+    });
+  }catch(_){$('staffError').textContent='Không tải được danh sách nhân viên.';}
+}
+$('staffForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('staffError').textContent='';$('saveStaffBtn').disabled=true;
+  try{
+    await api(AUTH,{action:'save-staff',username:$('staffUsername').value,password:$('staffPassword').value});
+    $('staffPassword').value='';$('staffError').textContent='Đã lưu tài khoản nhân viên.';
+    await loadStaff();
+  }catch(err){
+    const messages={password:'Mật khẩu phải có ít nhất 12 ký tự.',username:'Tên đăng nhập chỉ gồm chữ thường, số, dấu chấm, gạch dưới hoặc gạch ngang (3–24 ký tự).',reserved:'Tên này dành riêng cho chủ shop.',storage:'Kho lưu trữ chưa sẵn sàng.'};
+    $('staffError').textContent=messages[err.message]||'Không thể lưu tài khoản nhân viên.';
+  }finally{$('saveStaffBtn').disabled=false;}
+});
+async function disableStaff(username){
+  if(!confirm('Khóa tài khoản '+username+'?'))return;
+  try{await api(AUTH,{action:'disable-staff',username});await loadStaff();}
+  catch(_){$('staffError').textContent='Không thể khóa tài khoản.';}
+}
+loadSession();
+</script>
+</body>
+</html>
