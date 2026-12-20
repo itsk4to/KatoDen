@@ -1,1 +1,57 @@
 
+name: Extract K4Toden 1.2.1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Extract ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          ARCHIVE="k4toden-1_2_1-shop-verification.zip"
+
+          if [ ! -f "$ARCHIVE" ]; then
+            echo "Không tìm thấy file ZIP!"
+            exit 1
+          fi
+
+          mkdir -p "$RUNNER_TEMP/unpack"
+
+          unzip -q "$ARCHIVE" -d "$RUNNER_TEMP/unpack"
+
+          SOURCE="$RUNNER_TEMP/unpack/k4toden"
+
+          if [ ! -f "$SOURCE/index.html" ]; then
+            echo "Không tìm thấy index.html trong ZIP!"
+            exit 1
+          fi
+
+          cp -a "$SOURCE/." .
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "Không có thay đổi mới."
+          else
+            git commit -m "Deploy K4Toden 1.2.1 source"
+            git push origin main
+          fi
